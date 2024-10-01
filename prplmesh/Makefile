@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=prplmesh
-PKG_VERSION:=4.2.6
+PKG_VERSION:=4.3.0-rc4
 PKG_RELEASE:=1
 PKG_REV:=$(PKG_VERSION)
 
 PKG_SOURCE:=prplMesh-$(PKG_REV).tar.gz
 PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh/-/archive/$(PKG_REV)
-PKG_HASH:=821b81828ddc91b90a3f9265d9459f91f57d06dac3084c6242b4e2ca6f8aaeab
+PKG_HASH:=3d8e99316a134d8216a2e5efb186974ad9884899
 PKG_BUILD_DIR:=$(BUILD_DIR)/prplMesh-$(PKG_REV)
 PKG_MAINTAINER:=Frederik Van Bogaert <frederik.vanbogaert@prplfoundation.org>
 PKG_LICENSE:=BSD-2-Clause-Patent
@@ -105,7 +105,7 @@ CMAKE_OPTIONS+= \
 
 ifeq ($(wildcard $(PKG_BUILD_DIR)/.source_dir),)
 	CMAKE_OPTIONS += -DPRPLMESH_REVISION=$(PKG_REV)
-	CMAKE_OPTIONS += -DPRPLMESH_VERSION=$(PKG_VERSION)
+	CMAKE_OPTIONS += -DPRPLMESH_VERSION=$(subst -rc,.,$(PKG_VERSION)) # 4.3.0-rc1 -> 4.3.0.1 (needed to satisfy prplmesh CMakefile)
 endif
 
 CMAKE_OPTIONS+=-DPython3_EXECUTABLE=$(STAGING_DIR_HOST)/bin/python3
