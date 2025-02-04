@@ -1,14 +1,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=prplmesh
-PKG_VERSION:=4.99.9
+PKG_VERSION:=4.99.10
 PKG_RELEASE:=1
 PKG_REV:=$(PKG_VERSION)
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh
-PKG_MIRROR_HASH:=560717ace1b6504b9795a0ae850ef45fb45cfda4080fc6beb4cb0ccce3a98984
-PKG_SOURCE_VERSION:=c2d78609ca36c98e46148d5c335da85670831941
+PKG_MIRROR_HASH:=ea4be11d17a6b7ec58c88e1acca88613942755cc72f0ae36acd161c57ef84047
+PKG_SOURCE_VERSION:=32fb794bd062533443606755c52dfc937def36a4
 PKG_BUILD_DIR:=$(BUILD_DIR)/prplmesh-$(PKG_REV)
 PKG_MAINTAINER:=Frederik Van Bogaert <frederik.vanbogaert@prplfoundation.org>
 PKG_LICENSE:=BSD-2-Clause-Patent
